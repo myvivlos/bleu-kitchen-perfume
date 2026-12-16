@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 CHAR_LIMITS: tuple[int, int] = (1, 800)
+OUTPUT_FILENAME: str = "entry.txt"
 
 RECIPE_TEXT: str = (
     "Bleu-Inspired Kitchen Perfume (350 g total, 10%)\n"
@@ -56,7 +57,7 @@ def write_entry(out_dir: str | os.PathLike[str]) -> Path:
     entry = build_entry()
     target_dir = Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
-    output_path = target_dir / "entry.txt"
+    output_path = target_dir / OUTPUT_FILENAME
     output_path.write_bytes(entry.encode("utf-8"))
     return output_path
 
